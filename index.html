@@ -21,123 +21,142 @@
 <body class="bg-gray-50 text-gray-800 flex flex-col min-h-screen font-sans">
 
     <header class="bg-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
             <div class="flex items-center space-x-2 cursor-pointer" onclick="switchPage('home')">
-                <div class="bg-emerald-600 text-white p-2.5 rounded-full shadow-md">
-                    <i class="fa-solid fa-hand-holding-heart text-xl"></i>
+                <div class="bg-emerald-600 text-white p-2 md:p-2.5 rounded-full shadow-md flex-shrink-0">
+                    <i class="fa-solid fa-hand-holding-heart text-sm md:text-xl"></i>
                 </div>
                 <div>
-                    <span class="text-xl font-bold tracking-wider text-gray-900 block leading-tight">HMB AGENCY</span>
-                    <span class="text-xs text-emerald-600 font-medium tracking-widest uppercase">Vì cộng đồng</span>
+                    <span class="text-base md:text-xl font-bold tracking-wider text-gray-900 block leading-none md:leading-tight">HMB AGENCY</span>
+                    <span class="text-[9px] md:text-xs text-emerald-600 font-semibold tracking-widest uppercase block mt-0.5">Vì cộng đồng</span>
                 </div>
             </div>
-            <nav class="flex space-x-8 text-md font-medium text-gray-600">
+
+            <nav class="hidden md:flex space-x-8 text-md font-medium text-gray-600">
                 <button onclick="switchPage('home')" id="nav-home" class="nav-link active py-2">Trang Chủ</button>
                 <button onclick="switchPage('about')" id="nav-about" class="nav-link py-2">Về Chúng Tôi</button>
                 <button onclick="switchPage('guide')" id="nav-guide" class="nav-link py-2">Hướng Dẫn</button>
             </nav>
+
+            <button onclick="toggleMobileMenu()" class="block md:hidden text-gray-600 hover:text-emerald-600 focus:outline-none p-2 transition" id="hamburger-btn">
+                <i class="fa-solid fa-bars text-xl" id="hamburger-icon"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0 z-40 transition-all duration-300">
+            <div class="px-4 pt-3 pb-6 space-y-2 flex flex-col text-left">
+                <button onclick="switchPage('home'); toggleMobileMenu();" id="nav-mobile-home" class="w-full text-left py-3 px-4 rounded-xl font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition flex items-center justify-between">
+                    <span>Trang Chủ</span> <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                </button>
+                <button onclick="switchPage('about'); toggleMobileMenu();" id="nav-mobile-about" class="w-full text-left py-3 px-4 rounded-xl font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition flex items-center justify-between">
+                    <span>Về Chúng Tôi</span> <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                </button>
+                <button onclick="switchPage('guide'); toggleMobileMenu();" id="nav-mobile-guide" class="w-full text-left py-3 px-4 rounded-xl font-semibold text-gray-700 hover:bg-emerald-50 hover:text-emerald-600 transition flex items-center justify-between">
+                    <span>Hướng Dẫn</span> <i class="fa-solid fa-chevron-right text-xs opacity-40"></i>
+                </button>
+            </div>
         </div>
     </header>
 
     <main class="flex-grow">
         
         <section id="page-home" class="page-section active">
-            <div class="relative bg-gray-900 text-white h-[400px] flex items-center overflow-hidden">
+            <div class="relative bg-gray-900 text-white h-[350px] md:h-[400px] flex items-center overflow-hidden">
                 <img src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?auto=format&fit=crop&q=80&w=1920" class="absolute inset-0 w-full h-full object-cover opacity-40">
                 <div class="relative max-w-4xl mx-auto text-center px-4">
-                    <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Gieo Hạt Yêu Thương</h1>
-                    <p class="text-lg text-gray-300 mb-8">Hãy cùng HMB Agency kết nối những tấm lòng vàng đến những mảnh đời cần nâng đỡ.</p>
+                    <h1 class="text-3xl md:text-5xl font-extrabold mb-4 leading-tight">Gieo Hạt Yêu Thương</h1>
+                    <p class="text-sm md:text-lg text-gray-300 mb-8 max-w-xl mx-auto">Hãy cùng HMB Agency kết nối những tấm lòng vàng đến những mảnh đời cần nâng đỡ.</p>
                     <button onclick="scrollToProjects()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3 rounded-full shadow-lg transition-transform hover:scale-105">Ủng hộ ngay</button>
                 </div>
             </div>
 
-            <div id="projects-section" class="max-w-7xl mx-auto px-4 py-16">
-                <div class="text-center mb-10">
-                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Các Dự Án Đang Gây Quỹ</h2>
-                    <p class="text-gray-500">Click vào từng dự án để xem chi tiết thông tin và danh sách sao kê minh bạch.</p>
+            <div id="projects-section" class="max-w-7xl mx-auto px-4 py-12 md:py-16">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Các Dự Án Đang Gây Quỹ</h2>
+                    <p class="text-xs md:text-sm text-gray-500">Click vào từng dự án để xem chi tiết thông tin và danh sách sao kê minh bạch.</p>
                 </div>
 
-                <div class="flex flex-wrap justify-center gap-3 mb-12">
-                    <button onclick="filterProjects('all', this)" class="tag-btn bg-emerald-600 text-white px-5 py-2 rounded-full text-sm font-medium transition shadow-sm">Tất cả</button>
-                    <button onclick="filterProjects('tre-em', this)" class="tag-btn bg-white text-gray-600 px-5 py-2 rounded-full text-sm font-medium border transition shadow-sm">Trẻ em</button>
-                    <button onclick="filterProjects('cong-dong', this)" class="tag-btn bg-white text-gray-600 px-5 py-2 rounded-full text-sm font-medium border transition shadow-sm">Cộng đồng</button>
-                    <button onclick="filterProjects('dong-vat', this)" class="tag-btn bg-white text-gray-600 px-5 py-2 rounded-full text-sm font-medium border transition shadow-sm">Động vật hoang dã</button>
-                    <button onclick="filterProjects('hoan-canh', this)" class="tag-btn bg-white text-gray-600 px-5 py-2 rounded-full text-sm font-medium border transition shadow-sm">Hoàn cảnh khó khăn</button>
-                    <button onclick="filterProjects('giao-duc', this)" class="tag-btn bg-white text-gray-600 px-5 py-2 rounded-full text-sm font-medium border transition shadow-sm">Giáo dục</button>
+                <div class="flex flex-wrap justify-start md:justify-center gap-2 md:gap-3 mb-10 overflow-x-auto pb-2 custom-scrollbar">
+                    <button onclick="filterProjects('all', this)" class="tag-btn flex-shrink-0 bg-emerald-600 text-white px-4 md:px-5 py-2 rounded-full text-xs md:text-sm font-medium transition shadow-sm">Tất cả</button>
+                    <button onclick="filterProjects('tre-em', this)" class="tag-btn flex-shrink-0 bg-white text-gray-600 px-4 md:px-5 py-2 rounded-full text-xs md:text-sm font-medium border transition shadow-sm">Trẻ em</button>
+                    <button onclick="filterProjects('cong-dong', this)" class="tag-btn flex-shrink-0 bg-white text-gray-600 px-4 md:px-5 py-2 rounded-full text-xs md:text-sm font-medium border transition shadow-sm">Cộng đồng</button>
+                    <button onclick="filterProjects('dong-vat', this)" class="tag-btn flex-shrink-0 bg-white text-gray-600 px-4 md:px-5 py-2 rounded-full text-xs md:text-sm font-medium border transition shadow-sm">Động vật hoang dã</button>
+                    <button onclick="filterProjects('hoan-canh', this)" class="tag-btn flex-shrink-0 bg-white text-gray-600 px-4 md:px-5 py-2 rounded-full text-xs md:text-sm font-medium border transition shadow-sm">Hoàn cảnh khó khăn</button>
+                    <button onclick="filterProjects('giao-duc', this)" class="tag-btn flex-shrink-0 bg-white text-gray-600 px-4 md:px-5 py-2 rounded-full text-xs md:text-sm font-medium border transition shadow-sm">Giáo dục</button>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="project-list-container"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:grid-cols-2 lg:grid-cols-3 gap-8" id="project-list-container"></div>
             </div>
 
-            <div class="bg-emerald-600 text-white py-14">
-                <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+            <div class="bg-emerald-600 text-white py-12">
+                <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 text-center">
                     <div>
-                        <div class="text-4xl font-extrabold mb-1 count-number" data-target="12">0</div>
-                        <div class="text-xs uppercase tracking-wider text-emerald-100">Số dự án</div>
+                        <div class="text-3xl md:text-4xl font-extrabold mb-1 count-number" data-target="12">0</div>
+                        <div class="text-[10px] md:text-xs uppercase tracking-wider text-emerald-100">Số dự án</div>
                     </div>
                     <div>
-                        <div class="text-4xl font-extrabold mb-1 count-number" data-target="1420">0</div>
-                        <div class="text-xs uppercase tracking-wider text-emerald-100">Số người đóng góp</div>
+                        <div class="text-3xl md:text-4xl font-extrabold mb-1 count-number" data-target="1420">0</div>
+                        <div class="text-[10px] md:text-xs uppercase tracking-wider text-emerald-100">Số người đóng góp</div>
                     </div>
                     <div>
-                        <div class="text-4xl font-extrabold mb-1 count-number" data-target="2500">0</div>
-                        <div class="text-xs uppercase tracking-wider text-emerald-100">Số lượt ủng hộ</div>
+                        <div class="text-3xl md:text-4xl font-extrabold mb-1 count-number" data-target="2500">0</div>
+                        <div class="text-[10px] md:text-xs uppercase tracking-wider text-emerald-100">Số lượt ủng hộ</div>
                     </div>
                     <div>
-                        <div class="text-4xl font-extrabold mb-1 count-number" data-target="350000000">0</div>
-                        <div class="text-xs uppercase tracking-wider text-emerald-100">Số tiền ủng hộ (đ)</div>
+                        <div class="text-2xl md:text-4xl font-extrabold mb-1 count-number" data-target="350000000">0</div>
+                        <div class="text-[10px] md:text-xs uppercase tracking-wider text-emerald-100">Số tiền ủng hộ (đ)</div>
                     </div>
                 </div>
             </div>
         </section>
 
         <section id="page-detail" class="page-section">
-            <div class="max-w-5xl mx-auto px-4 py-10">
-                <button onclick="switchPage('home')" class="mb-6 flex items-center text-emerald-600 font-semibold hover:text-emerald-700 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100 w-fit transition">
+            <div class="max-w-5xl mx-auto px-4 py-6 md:py-10">
+                <button onclick="switchPage('home')" class="mb-4 md:mb-6 flex items-center text-emerald-600 font-semibold hover:text-emerald-700 bg-white px-4 py-2 rounded-full shadow-sm border border-gray-100 w-fit text-xs md:text-sm transition">
                     <i class="fa-solid fa-chevron-left mr-2"></i> Quay lại danh sách dự án
                 </button>
 
-                <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100 mb-10">
-                    <img id="det-image" src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?auto=format&fit=crop&q=80&w=1200" class="w-full h-96 object-cover">
-                    <div class="p-8">
-                        <div class="flex flex-wrap items-center justify-between mb-6">
-                            <h2 id="det-title" class="text-2xl md:text-3xl font-extrabold text-gray-900"></h2>
-                            <span id="det-tag" class="bg-emerald-100 text-emerald-700 text-xs px-3 py-1.5 rounded-full font-bold mt-2 md:mt-0"></span>
+                <div class="bg-white rounded-2xl md:rounded-3xl shadow-xl overflow-hidden border border-gray-100 mb-10">
+                    <img id="det-image" src="https://images.unsplash.com/photo-1594708767771-a7502209ff51?auto=format&fit=crop&q=80&w=1200" class="w-full h-56 md:h-96 object-cover">
+                    <div class="p-5 md:p-8">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-2">
+                            <h2 id="det-title" class="text-xl md:text-3xl font-extrabold text-gray-900 leading-tight"></h2>
+                            <span id="det-tag" class="bg-emerald-100 text-emerald-700 text-[10px] md:text-xs px-3 py-1.5 rounded-full font-bold w-fit"></span>
                         </div>
                         
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                            <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
-                                <p class="text-gray-400 text-xs uppercase font-bold tracking-wider mb-1">Đã quyên góp</p>
-                                <p id="det-current" class="text-xl font-extrabold text-emerald-600"></p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                <p class="text-gray-400 text-[10px] md:text-xs uppercase font-bold tracking-wider mb-1">Đã quyên góp</p>
+                                <p id="det-current" class="text-lg md:text-xl font-extrabold text-emerald-600"></p>
                             </div>
-                            <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
-                                <p class="text-gray-400 text-xs uppercase font-bold tracking-wider mb-1">Mục tiêu dự án</p>
-                                <p id="det-target" class="text-xl font-extrabold text-gray-900"></p>
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                <p class="text-gray-400 text-[10px] md:text-xs uppercase font-bold tracking-wider mb-1">Mục tiêu dự án</p>
+                                <p id="det-target" class="text-lg md:text-xl font-extrabold text-gray-900"></p>
                             </div>
-                            <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
-                                <p class="text-gray-400 text-xs uppercase font-bold tracking-wider mb-1">Tiến độ đạt được</p>
-                                <p id="det-percent" class="text-xl font-extrabold text-blue-600"></p>
+                            <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                                <p class="text-gray-400 text-[10px] md:text-xs uppercase font-bold tracking-wider mb-1">Tiến độ đạt được</p>
+                                <p id="det-percent" class="text-lg md:text-xl font-extrabold text-blue-600"></p>
                             </div>
                         </div>
 
-                        <div class="mb-10">
-                            <h3 class="text-lg font-bold text-gray-900 mb-3 border-b pb-2"><i class="fa-solid fa-circle-info text-emerald-600 mr-2"></i>Thông tin hoàn cảnh</h3>
+                        <div class="mb-10 text-sm md:text-base">
+                            <h3 class="text-base md:text-lg font-bold text-gray-900 mb-3 border-b pb-2"><i class="fa-solid fa-circle-info text-emerald-600 mr-2"></i>Thông tin hoàn cảnh</h3>
                             <p id="det-description" class="text-gray-600 whitespace-pre-line leading-relaxed"></p>
                         </div>
 
-                        <div class="mt-12">
-                            <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                        <div class="mt-8 md:mt-12">
+                            <h3 class="text-base md:text-lg font-bold text-gray-900 mb-4 flex items-center">
                                 <i class="fa-solid fa-shield-heart text-emerald-500 mr-2"></i> 
                                 Bảng Sao Kê Dòng Tiền Ủng Hộ Minh Bạch
                             </h3>
                             <div class="overflow-x-auto border border-gray-200 rounded-2xl custom-scrollbar" style="max-height: 350px; overflow-y: auto;">
-                                <table class="min-w-full divide-y divide-gray-200">
+                                <table class="min-w-full divide-y divide-gray-200 text-xs md:text-sm">
                                     <thead class="bg-gray-50 sticky top-0 z-10">
                                         <tr>
-                                            <th class="px-6 py-3.5 text-left text-xs font-bold text-gray-500 uppercase">Nhà hảo tâm</th>
-                                            <th class="px-6 py-3.5 text-left text-xs font-bold text-gray-500 uppercase">Số tiền quyên góp</th>
-                                            <th class="px-6 py-3.5 text-left text-xs font-bold text-gray-500 uppercase">Thời gian</th>
-                                            <th class="px-6 py-3.5 text-left text-xs font-bold text-gray-500 uppercase">Lời nhắn gửi</th>
+                                            <th class="px-4 md:px-6 py-3 text-left font-bold text-gray-500 uppercase">Nhà hảo tâm</th>
+                                            <th class="px-4 md:px-6 py-3 text-left font-bold text-gray-500 uppercase">Số tiền</th>
+                                            <th class="px-4 md:px-6 py-3 text-left font-bold text-gray-500 uppercase">Thời gian</th>
+                                            <th class="px-4 md:px-6 py-3 text-left font-bold text-gray-500 uppercase">Lời nhắn gửi</th>
                                         </tr>
                                     </thead>
                                     <tbody id="det-statement-list" class="bg-white divide-y divide-gray-100"></tbody>
@@ -145,11 +164,11 @@
                             </div>
                         </div>
 
-                        <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-4">
-                            <button onclick="switchPage('guide')" class="w-full sm:w-auto bg-gray-100 text-gray-700 font-bold px-8 py-4 rounded-full shadow-sm hover:bg-gray-200 transition">
+                        <div class="mt-10 flex flex-col sm:flex-row justify-center items-center gap-3 md:gap-4">
+                            <button onclick="switchPage('guide')" class="w-full sm:w-auto bg-gray-100 text-gray-700 font-bold px-8 py-3.5 rounded-full shadow-sm hover:bg-gray-200 text-sm transition">
                                 <i class="fa-solid fa-book mr-2"></i>Xem Hướng Dẫn Quy Trình
                             </button>
-                            <button onclick="openDonateModal()" class="w-full sm:w-auto bg-emerald-600 text-white font-bold px-12 py-4 rounded-full shadow-lg hover:bg-emerald-700 transition transform hover:scale-105">
+                            <button onclick="openDonateModal()" class="w-full sm:w-auto bg-emerald-600 text-white font-bold px-12 py-3.5 rounded-full shadow-lg hover:bg-emerald-700 text-sm transition transform hover:scale-105">
                                 <i class="fa-solid fa-heart mr-2"></i>Ủng Hộ Ngay (Demo)
                             </button>
                         </div>
@@ -158,99 +177,98 @@
             </div>
         </section>
 
-        <section id="page-about" class="page-section max-w-7xl mx-auto px-4 py-16">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+        <section id="page-about" class="page-section max-w-7xl mx-auto px-4 py-12 md:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-12 md:mb-16">
                 <div>
-                    <span class="text-emerald-600 font-bold uppercase tracking-wider text-xs block mb-2">HMB Agency Group</span>
-                    <h2 class="text-3xl font-extrabold text-gray-900 mb-5">Về Chúng Tôi</h2>
-                    <p class="text-gray-600 mb-4 leading-relaxed">Được thành lập bởi những con người trẻ mang trái tim tràn đầy nhiệt huyết xã hội, <strong>HMB Agency</strong> đóng vai trò là một nhịp cầu vững chắc kết nối cộng đồng nhà hảo tâm tới tận tay các hoàn cảnh ngặt nghèo.</p>
-                    <p class="text-gray-600 mb-6 leading-relaxed">Chúng tôi hoạt động dựa trên tôn chỉ: Minh bạch tối đa thông tin tài chính, bám sát địa bàn khảo sát thực tế để mỗi một đồng tiền quyên góp đều phát huy tối đa giá trị nhân văn.</p>
-                    <div class="border-l-4 border-emerald-500 pl-4 py-1.5 italic text-gray-700 bg-emerald-50/50">"Sự minh bạch tạo nên uy tín, lòng chân thành tạo dựng niềm tin."</div>
+                    <span class="text-emerald-600 font-bold uppercase tracking-wider text-[10px] md:text-xs block mb-2">HMB Agency Group</span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold text-gray-900 mb-4">Về Chúng Tôi</h2>
+                    <p class="text-sm md:text-base text-gray-600 mb-4 leading-relaxed">Được thành lập bởi những con người trẻ mang trái tim tràn đầy nhiệt huyết xã hội, <strong>HMB Agency</strong> đóng vai trò là một nhịp cầu vững chắc kết nối cộng đồng nhà hảo tâm tới tận tay các hoàn cảnh ngặt nghèo.</p>
+                    <p class="text-sm md:text-base text-gray-600 mb-6 leading-relaxed">Chúng tôi hoạt động dựa trên tôn chỉ: Minh bạch tối đa thông tin tài chính, bám sát địa bàn khảo sát thực tế để mỗi một đồng tiền quyên góp đều phát huy tối đa giá trị nhân văn.</p>
+                    <div class="border-l-4 border-emerald-500 pl-4 py-1.5 italic text-sm md:text-base text-gray-700 bg-emerald-50/50">"Sự minh bạch tạo nên uy tín, lòng chân thành tạo dựng niềm tin."</div>
                 </div>
-                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80&w=800" class="rounded-2xl shadow-md w-full h-[350px] object-cover">
+                <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80&w=800" class="rounded-2xl shadow-md w-full h-56 md:h-[350px] object-cover">
             </div>
 
-            <div class="bg-white border rounded-3xl p-8 shadow-sm">
-                <h3 class="text-xl font-bold text-center text-gray-900 mb-10">Mô Hình Vận Hành Thiện Nguyện</h3>
+            <div class="bg-white border rounded-2xl md:rounded-3xl p-5 md:p-8 shadow-sm">
+                <h3 class="text-lg md:text-xl font-bold text-center text-gray-900 mb-8 md:mb-10">Mô Hình Vận Hành Thiện Nguyện</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    <div class="text-center"><div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3"><i class="fa-solid fa-handshake-angle"></i></div><h4 class="font-bold mb-1">1. Tiếp nhận tài trợ</h4><p class="text-xs text-gray-500">HMB tiếp nhận tiền/nhu yếu phẩm.</p></div>
-                    <div class="text-center"><div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3"><i class="fa-solid fa-magnifying-glass-location"></i></div><h4 class="font-bold mb-1">2. Xác minh thực tế</h4><p class="text-xs text-gray-500">Khảo sát trực tiếp các hoàn cảnh.</p></div>
-                    <div class="text-center"><div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3"><i class="fa-solid fa-truck-ramp-box"></i></div><h4 class="font-bold mb-1">3. Triển khai thực địa</h4><p class="text-xs text-gray-500">Trao quà khẩn cấp trực tiếp tận tay.</p></div>
-                    <div class="text-center"><div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3"><i class="fa-solid fa-file-invoice-dollar"></i></div><h4 class="font-bold mb-1">4. Báo cáo sao kê</h4><p class="text-xs text-gray-500">Minh bạch hóa sổ sách lên website.</p></div>
+                    <div class="text-center"><div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3"><i class="fa-solid fa-handshake-angle"></i></div><h4 class="font-bold text-sm md:text-base mb-1">1. Tiếp nhận tài trợ</h4><p class="text-xs text-gray-500">HMB tiếp nhận tiền/nhu yếu phẩm.</p></div>
+                    <div class="text-center"><div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3"><i class="fa-solid fa-magnifying-glass-location"></i></div><h4 class="font-bold text-sm md:text-base mb-1">2. Xác minh thực tế</h4><p class="text-xs text-gray-500">Khảo sát trực tiếp các hoàn cảnh.</p></div>
+                    <div class="text-center"><div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3"><i class="fa-solid fa-truck-ramp-box"></i></div><h4 class="font-bold text-sm md:text-base mb-1">3. Triển khai thực địa</h4><p class="text-xs text-gray-500">Trao quà khẩn cấp trực tiếp tận tay.</p></div>
+                    <div class="text-center"><div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center font-bold text-lg mx-auto mb-3"><i class="fa-solid fa-file-invoice-dollar"></i></div><h4 class="font-bold text-sm md:text-base mb-1">4. Báo cáo sao kê</h4><p class="text-xs text-gray-500">Minh bạch hóa sổ sách lên website.</p></div>
                 </div>
             </div>
         </section>
 
-        <section id="page-guide" class="page-section max-w-4xl mx-auto px-4 py-16">
-            <h2 class="text-3xl font-extrabold text-center text-gray-900 mb-10">Hướng Dẫn Cho Nhà Hảo Tâm Mới</h2>
-            <div class="space-y-6">
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 flex items-start space-x-4">
-                    <div class="bg-emerald-600 text-white w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg font-bold"><i class="fa-solid fa-magnifying-glass"></i></div>
-                    <div><h4 class="font-bold text-gray-900 mb-1">Bước 1: Lựa chọn dự án đồng hành</h4><p class="text-sm text-gray-600">Truy cập Trang chủ, sử dụng các thẻ tìm kiếm phân loại (Trẻ em, Giáo dục, Hoàn cảnh khó khăn,...) để tìm chiến dịch bạn muốn chung tay đóng góp.</p></div>
+        <section id="page-guide" class="page-section max-w-4xl mx-auto px-4 py-12 md:py-16">
+            <h2 class="text-2xl md:text-3xl font-extrabold text-center text-gray-900 mb-8 md:mb-10">Hướng Dẫn Cho Nhà Hảo Tâm Mới</h2>
+            <div class="space-y-4 md:space-y-6">
+                <div class="bg-white p-5 rounded-xl md:rounded-2xl border border-gray-200 flex items-start space-x-3 md:space-x-4">
+                    <div class="bg-emerald-600 text-white w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-md md:text-lg font-bold"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <div><h4 class="font-bold text-sm md:text-base text-gray-900 mb-1">Bước 1: Lựa chọn dự án đồng hành</h4><p class="text-xs md:text-sm text-gray-600">Truy cập Trang chủ, sử dụng các thẻ tìm kiếm phân loại (Trẻ em, Giáo dục, Hoàn cảnh khó khăn,...) để tìm chiến dịch bạn muốn chung tay đóng góp.</p></div>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 flex items-start space-x-4">
-                    <div class="bg-emerald-600 text-white w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg font-bold"><i class="fa-solid fa-receipt"></i></div>
-                    <div><h4 class="font-bold text-gray-900 mb-1">Bước 2: Click xem chi tiết để lấy thông tin tài khoản ngân hàng</h4><p class="text-sm text-gray-600">Khi ấn chọn vào thẻ dự án, giao diện sẽ cung cấp số tài khoản giao dịch chính thức của <strong>HMB Agency</strong> đi kèm <strong>Cú pháp cú pháp chuyển khoản chuyển tiền riêng biệt</strong> của chiến dịch đó.</p></div>
+                <div class="bg-white p-5 rounded-xl md:rounded-2xl border border-gray-200 flex items-start space-x-3 md:space-x-4">
+                    <div class="bg-emerald-600 text-white w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-md md:text-lg font-bold"><i class="fa-solid fa-receipt"></i></div>
+                    <div><h4 class="font-bold text-sm md:text-base text-gray-900 mb-1">Bước 2: Click xem chi tiết để lấy thông tin tài khoản ngân hàng</h4><p class="text-xs md:text-sm text-gray-600">Khi ấn chọn vào thẻ dự án, giao diện sẽ cung cấp số tài khoản giao dịch chính thức của <strong>HMB Agency</strong> đi kèm Cú pháp chuyển khoản chuyển tiền riêng biệt của chiến dịch đó.</p></div>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 flex items-start space-x-4">
-                    <div class="bg-emerald-600 text-white w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg font-bold"><i class="fa-solid fa-paper-plane"></i></div>
-                    <div><h4 class="font-bold text-gray-900 mb-1">Bước 3: Thực hiện giao dịch chuyển tiền</h4><p class="text-sm text-gray-600">Quét mã QR hoặc thực hiện chuyển khoản thủ công qua App ngân hàng/Ví điện tử. <span class="text-red-500 font-semibold">Lưu ý:</span> Bắt buộc nhập chính xác cú pháp nội dung chuyển khoản để hệ thống ghi nhận đúng dự án.</p></div>
+                <div class="bg-white p-5 rounded-xl md:rounded-2xl border border-gray-200 flex items-start space-x-3 md:space-x-4">
+                    <div class="bg-emerald-600 text-white w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-md md:text-lg font-bold"><i class="fa-solid fa-paper-plane"></i></div>
+                    <div><h4 class="font-bold text-sm md:text-base text-gray-900 mb-1">Bước 3: Thực hiện giao dịch chuyển tiền</h4><p class="text-xs md:text-sm text-gray-600">Quét mã QR hoặc thực hiện chuyển khoản thủ công qua App ngân hàng/Ví điện tử. <span class="text-red-500 font-semibold">Lưu ý:</span> Bắt buộc nhập chính xác cú pháp nội dung chuyển khoản để hệ thống ghi nhận đúng dự án.</p></div>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-gray-200 flex items-start space-x-4">
-                    <div class="bg-emerald-600 text-white w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg font-bold"><i class="fa-solid fa-square-poll-vertical"></i></div>
-                    <div><h4 class="font-bold text-gray-900 mb-1">Bước 4: Theo dõi dòng tiền và báo cáo nghiệm thu</h4><p class="text-sm text-gray-600">Sau khi hoàn thành giao dịch, số tiền của bạn sẽ được cộng dồn trực tiếp lên thanh tiến trình hiển thị của dự án đó trên hệ thống và ghi nhận trong bảng danh sách sao kê.</p></div>
+                <div class="bg-white p-5 rounded-xl md:rounded-2xl border border-gray-200 flex items-start space-x-3 md:space-x-4">
+                    <div class="bg-emerald-600 text-white w-9 h-9 md:w-10 md:h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-md md:text-lg font-bold"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                    <div><h4 class="font-bold text-sm md:text-base text-gray-900 mb-1">Bước 4: Theo dõi dòng tiền và báo cáo nghiệm thu</h4><p class="text-xs md:text-sm text-gray-600">Sau khi hoàn thành giao dịch, số tiền của bạn sẽ được cộng dồn trực tiếp lên thanh tiến trình hiển thị của dự án đó trên hệ thống và ghi nhận trong bảng danh sách sao kê.</p></div>
                 </div>
             </div>
         </section>
     </main>
 
     <div id="donate-modal" class="fixed inset-0 bg-black bg-opacity-60 z-50 flex items-center justify-center hidden p-4 transition-opacity">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+        <div class="bg-white rounded-2xl md:rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
             <button onclick="closeDonateModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div class="text-center">
-                <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl mx-auto mb-3">
+                <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-xl mx-auto mb-3">
                     <i class="fa-solid fa-qrcode"></i>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-1">Quét QR Quyên Góp Giả Lập</h3>
-                <p class="text-xs text-gray-400 mb-4">Giao diện demo tính năng ủng hộ trực tuyến</p>
+                <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-1">Quét QR Quyên Góp Giả Lập</h3>
+                <p class="text-[11px] text-gray-400 mb-4">Giao diện demo tính năng ủng hộ trực tuyến</p>
                 
                 <div class="bg-gray-50 p-3 rounded-2xl inline-block border border-gray-100 mb-4">
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=HMBAgencyDemoPay" alt="Demo QR" class="w-40 h-40 mx-auto">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=HMBAgencyDemoPay" alt="Demo QR" class="w-36 h-36 mx-auto">
                 </div>
                 
-                <div class="text-left bg-gray-50 p-4 rounded-2xl text-xs space-y-1.5 border border-gray-100 mb-5">
+                <div class="text-left bg-gray-50 p-4 rounded-xl text-[11px] md:text-xs space-y-1.5 border border-gray-100 mb-5">
                     <p class="text-gray-500">🏦 Ngân hàng: <strong class="text-gray-800">MB Bank (Quân Đội)</strong></p>
                     <p class="text-gray-500">👤 Tên tài khoản: <strong class="text-gray-800">HMB AGENCY GROUP</strong></p>
                     <p class="text-gray-500">🔢 Số tài khoản: <strong class="text-gray-800">0855 555 140</strong></p>
                     <p class="text-gray-500">📝 Cú pháp ghi chú: <strong class="text-emerald-600 font-bold" id="modal-transfer-code">HMB UNGHO</strong></p>
                 </div>
 
-                <button onclick="confirmDemoDonate()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl hover:bg-emerald-700 transition shadow-md">
+                <button onclick="confirmDemoDonate()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-xl hover:bg-emerald-700 text-sm transition shadow-md">
                     Xác nhận đã chuyển (Demo thành công)
                 </button>
             </div>
         </div>
     </div>
 
-    <footer class="bg-gray-900 text-gray-400 py-10 border-t border-gray-800">
+    <footer class="bg-gray-900 text-gray-400 py-10 border-t border-gray-800 text-sm">
         <div class="max-w-7xl mx-auto px-4 text-center">
-            <p class="text-white font-bold text-lg mb-2">HMB Agency Group</p>
-            <div class="flex flex-col sm:flex-row justify-center items-center sm:space-x-6 text-sm mb-4">
+            <p class="text-white font-bold text-base md:text-lg mb-2">HMB Agency Group</p>
+            <div class="flex flex-col sm:flex-row justify-center items-center sm:space-x-6 text-xs md:text-sm mb-4 gap-1">
                 <span><i class="fa-solid fa-phone text-emerald-500 mr-1.5"></i>Hotline: 0855 555 140</span>
-                <span class="mt-1 sm:mt-0"><i class="fa-solid fa-envelope text-emerald-500 mr-1.5"></i>Email: hmb.agency.group@gmail.com</span>
+                <span><i class="fa-solid fa-envelope text-emerald-500 mr-1.5"></i>Email: hmb.agency.group@gmail.com</span>
             </div>
             <div class="flex justify-center space-x-4 mb-6">
-                <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-emerald-600 transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
-                <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-emerald-600 transition"><i class="fa-brands fa-youtube text-sm"></i></a>
+                <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-emerald-600 transition"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                <a href="#" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-emerald-600 transition"><i class="fa-brands fa-youtube text-xs"></i></a>
             </div>
-            <p class="text-xs text-gray-600">&copy; 2026 HMB Agency. Tất cả quyền được bảo lưu. Bản quyền thuộc về HMB Agency Group.</p>
+            <p class="text-[10px] md:text-xs text-gray-600">&copy; 2026 HMB Agency. Tất cả quyền được bảo lưu. Bản quyền thuộc về HMB Agency Group.</p>
         </div>
     </footer>
 
     <script>
-        // ĐẦU RA DATA: Đã thay đổi link ảnh pj04 sang ảnh "chia sẻ tình thương" chất lượng cao của Unsplash
         const projectsData = [
             {
                 id: 'pj01',
@@ -302,7 +320,6 @@
                 tagName: 'Hoàn cảnh khó khăn',
                 current: 75000000,
                 target: 90000000,
-                // ĐÃ ĐỔI SANG ĐƯỜNG LINK ẢNH MỚI HOẠT ĐỘNG 100% VỀ ĐỀ TÀI SẺ CHIA / NGƯỜI GIÀ
                 image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800',
                 description: 'Cụ Nguyễn Thị Biện năm nay đã ngoài 80 tuổi, hiện đang sống cô độc đơn côi trong túp lều tranh dột nát nghiêm trọng mỗi khi trời đổ mưa giông.\n\nHMB kêu gọi quyên góp chi phí vật liệu xây dựng để thi công một ngôi nhà tình thương lợp mái tôn kiên cố vững chãi, trang bị giường tủ và hỗ trợ gói thực phẩm dinh dưỡng cơ bản giúp cụ an dưỡng tuổi già.',
                 statements: [
@@ -324,7 +341,23 @@
             }
         ];
 
-        // 1. RENDER DANH SÁCH THẺ DỰ ÁN RA TRANG CHỦ
+        // --- MỚI THÊM: HÀM ĐIỀU KHIỂN POPUP MENU MOBILE ---
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                hamburgerIcon.classList.remove('fa-bars');
+                hamburgerIcon.classList.add('fa-xmark'); // Đổi icon sang dấu X
+            } else {
+                mobileMenu.classList.add('hidden');
+                hamburgerIcon.classList.remove('fa-xmark');
+                hamburgerIcon.classList.add('fa-bars'); // Trở lại 3 gạch
+            }
+        }
+
+        // RENDER DANH SÁCH THẺ DỰ ÁN RA TRANG CHỦ
         function renderProjectList() {
             const container = document.getElementById('project-list-container');
             if(!container) return;
@@ -334,21 +367,21 @@
                 return `
                     <div class="project-card bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-all cursor-pointer border border-gray-100 flex flex-col transform hover:-translate-y-1 duration-300" 
                          data-tags="${pj.tag}" onclick="openProjectDetail('${pj.id}')">
-                        <div class="relative h-48 w-full bg-gray-100">
+                        <div class="relative h-44 md:h-48 w-full bg-gray-100">
                             <img src="${pj.image}" class="w-full h-full object-cover">
-                            <span class="absolute top-3 left-3 bg-emerald-600 text-white text-xs px-2.5 py-1 rounded-md font-bold shadow-sm">${pj.tagName}</span>
+                            <span class="absolute top-3 left-3 bg-emerald-600 text-white text-[10px] px-2.5 py-1 rounded-md font-bold shadow-sm">${pj.tagName}</span>
                         </div>
-                        <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div class="p-4 md:p-5 flex-grow flex flex-col justify-between">
                             <div>
-                                <h3 class="font-bold text-gray-900 text-base mb-2 line-clamp-2">${pj.title}</h3>
-                                <div class="flex justify-between text-xs text-gray-500 font-medium mb-1.5">
+                                <h3 class="font-bold text-gray-900 text-sm md:text-base mb-2 line-clamp-2">${pj.title}</h3>
+                                <div class="flex flex-col gap-0.5 text-xs text-gray-500 font-medium mb-1.5">
                                     <span>Hiện tại: <b class="text-emerald-600">${pj.current.toLocaleString('vi-VN')}đ</b></span>
                                     <span>Mục tiêu: <b>${pj.target.toLocaleString('vi-VN')}đ</b></span>
                                 </div>
                             </div>
                             <div class="mt-2">
-                                <div class="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
-                                    <div class="bg-emerald-500 h-2 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+                                <div class="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
+                                    <div class="bg-emerald-500 h-1.5 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
                                 </div>
                                 <div class="text-right text-[10px] text-emerald-600 font-extrabold mt-1">Đã đạt ${percent}%</div>
                             </div>
@@ -358,7 +391,7 @@
             }).join('');
         }
 
-        // 2. HÀM MỞ MÀN HÌNH CHI TIẾT GÂY QUỸ
+        // HÀM MỞ MÀN HÌNH CHI TIẾT GÂY QUỸ
         function openProjectDetail(id) {
             const pj = projectsData.find(p => p.id === id);
             if (!pj) return;
@@ -375,10 +408,10 @@
             if (pj.statements && pj.statements.length > 0) {
                 statementList.innerHTML = pj.statements.map(st => `
                     <tr class="hover:bg-gray-50/80 transition duration-150">
-                        <td class="px-6 py-4 text-sm font-bold text-gray-900">${st.name}</td>
-                        <td class="px-6 py-4 text-sm font-bold text-emerald-600">${st.amount}</td>
-                        <td class="px-6 py-4 text-sm text-gray-400 font-medium">${st.time}</td>
-                        <td class="px-6 py-4 text-sm text-gray-600 italic">"${st.msg}"</td>
+                        <td class="px-4 md:px-6 py-4 font-bold text-gray-900 whitespace-nowrap">${st.name}</td>
+                        <td class="px-4 md:px-6 py-4 font-bold text-emerald-600 whitespace-nowrap">${st.amount}</td>
+                        <td class="px-4 md:px-6 py-4 text-gray-400 font-medium whitespace-nowrap">${st.time}</td>
+                        <td class="px-4 md:px-6 py-4 text-gray-600 italic min-w-[200px]">"${st.msg}"</td>
                     </tr>
                 `).join('');
             } else {
@@ -408,7 +441,7 @@
             alert('🎉 Demo thành công!\nHệ thống tĩnh đã ghi nhận lượt quét mã ủng hộ giả lập của bạn.');
         }
 
-        // 3. CHỨC NĂNG BỘ LỌC DỰ ÁN TRÊN TRANG CHỦ
+        // CHỨC NĂNG BỘ LỌC DỰ ÁN TRÊN TRANG CHỦ
         function filterProjects(tag, btnElement) {
             document.querySelectorAll('.tag-btn').forEach(btn => {
                 btn.classList.remove('bg-emerald-600', 'text-white');
@@ -430,21 +463,34 @@
             });
         }
 
-        // 4. CHUYỂN ĐỔI QUA LẠI GIỮA CÁC TRANG CỦA WEBSITE
+        // CHUYỂN ĐỔI QUA LẠI GIỮA CÁC TRANG CỦA WEBSITE (ĐỒNG BỘ CẢ MENU MOBILE)
         function switchPage(pageId) {
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
             const activeSec = document.getElementById(`page-${pageId}`);
             if(activeSec) activeSec.classList.add('active');
 
+            // Đồng bộ trạng thái active của menu PC
             document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
             const currentNav = document.getElementById(`nav-${pageId}`);
             if(currentNav) currentNav.classList.add('active');
+
+            // Đồng bộ trạng thái active của menu Mobile Popup
+            ['home', 'about', 'guide'].forEach(p => {
+                const mobBtn = document.getElementById(`nav-mobile-${p}`);
+                if(mobBtn) {
+                    if(p === pageId) {
+                        mobBtn.classList.add('bg-emerald-50', 'text-emerald-600');
+                    } else {
+                        mobBtn.classList.remove('bg-emerald-50', 'text-emerald-600');
+                    }
+                }
+            });
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
             if (pageId === 'home') initCounters();
         }
 
-        // 5. HIỆU ỨNG SỐ TĂNG DẦN SINH ĐỘNG (COUNTER ANIMATION)
+        // HIỆU ỨNG SỐ TĂNG DẦN SINH ĐỘNG (COUNTER ANIMATION)
         function initCounters() {
             document.querySelectorAll('.count-number').forEach(counter => {
                 const target = parseInt(counter.getAttribute('data-target'), 10);
